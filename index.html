@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 54 · prepaid meter tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>
+            prepaid meter
+            <span>tracker</span>
+        </h1>
+        <div class="sub">
+            never run out unexpectedly — monitor units & get alerts before darkness hits.
+        </div>
+
+        <!-- main input card -->
+        <div class="input-panel">
+            <div class="field-group">
+                <div class="field">
+                    <label>current units (kWh)</label>
+                    <input type="number" id="unitsInput" step="0.1" min="0" placeholder="e.g. 45.5">
+                </div>
+                <div class="field">
+                    <label>daily consumption (kWh/day)</label>
+                    <input type="number" id="dailyInput" step="0.1" min="0" placeholder="e.g. 6.5">
+                </div>
+                <div class="field">
+                    <label>alert threshold (kWh)</label>
+                    <input type="number" id="thresholdInput" step="0.1" min="0" value="10">
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="btn" id="updateBtn">save & update</button>
+                <button class="btn outline" id="resetBtn">↻ reset all</button>
+            </div>
+
+            <!-- quick adjust unit buttons -->
+            <div class="quick-adjust" style="margin-top: 1.2rem;">
+                <span class="badge">quick adjust</span>
+                <button class="btn small outline" id="addUnitBtn">+1 unit</button>
+                <button class="btn small outline" id="subUnitBtn">–1 unit</button>
+                <button class="btn small outline" id="useDailyBtn">use one day</button>
+            </div>
+        </div>
+
+        <!-- live dashboard -->
+        <div class="dashboard" id="dashboard">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-label">current units</div>
+                    <div class="stat-value" id="displayUnits">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">days left</div>
+                    <div class="stat-value" id="displayDays">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">threshold</div>
+                    <div class="stat-value" id="displayThreshold">10</div>
+                </div>
+            </div>
+
+            <!-- progress bar: % of threshold (if units < threshold, show low) -->
+            <div class="progress-section">
+                <div class="progress-label">
+                    <span>units left</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- dynamic alert -->
+            <div id="alertContainer"></div>
+        </div>
+
+        <div class="footer-note">
+            day 54 of #90DaysChallenge — data stays in your browser (localStorage)
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
